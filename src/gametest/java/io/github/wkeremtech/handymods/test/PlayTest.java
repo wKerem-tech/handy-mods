@@ -8,7 +8,6 @@ import java.util.Map;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
@@ -52,7 +51,7 @@ public final class PlayTest implements FabricClientGameTest {
             context.waitTicks(30);
             context.takeScreenshot("together");
             for (KeyMapping key : ours) {
-                if (key.isUnbound() || KeyBindingHelper.getBoundKeyOf(key).getValue() > 300) continue;
+                if (!key.getName().endsWith(".open")) continue;
                 context.getInput().pressKey(key);
                 context.waitTicks(4);
                 Screen screen = context.computeOnClient(mc -> mc.screen);
