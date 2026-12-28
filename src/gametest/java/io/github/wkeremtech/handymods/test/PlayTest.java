@@ -36,7 +36,8 @@ public final class PlayTest implements FabricClientGameTest {
                 .filter(key -> ids.stream().anyMatch(id -> key.getName().startsWith("key." + id + "."))).toList());
         Map<String, String> used = new HashMap<>();
         for (KeyMapping key : context.computeOnClient(mc -> mc.options.keyMappings)) {
-            if (key.isUnbound()) continue;
+            // Debug keys only count together with F3.
+            if (key.isUnbound() || key.getName().startsWith("key.debug.")) continue;
             String other = used.put(key.saveString(), key.getName());
             check(other == null || !ours.contains(key), key.getName() + " has a key of its own, not that of " + other);
         }
