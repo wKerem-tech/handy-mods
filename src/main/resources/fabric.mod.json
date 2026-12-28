@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "handy-mods",
+  "version": "${version}",
+  "name": "Handy Mods test",
+  "environment": "client"
+}

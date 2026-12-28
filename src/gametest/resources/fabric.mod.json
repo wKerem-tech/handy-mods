@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "handy-mods-test",
+  "version": "1.0.0",
+  "name": "Handy Mods play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.handymods.test.PlayTest"
+    ]
+  }
+}
